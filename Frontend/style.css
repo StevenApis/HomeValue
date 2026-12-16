@@ -1,0 +1,403 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f7f8fc;
+    color: #202938;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #ffffff;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #172554;
+}
+
+.logo span {
+    color: #3b82f6;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #475569;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.nav-menu a:hover {
+    color: #2563eb;
+}
+
+/* HERO */
+.hero {
+    padding: 110px 8%;
+    background: linear-gradient(120deg, #172554, #2563eb);
+    color: white;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.tagline {
+    display: inline-block;
+    color: #3b82f6;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero .tagline {
+    color: #bfdbfe;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    color: #dbeafe;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+    max-width: 620px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: white;
+    color: #1d4ed8;
+    text-decoration: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #dbeafe;
+    transform: translateY(-2px);
+}
+
+/* FORM SECTION */
+.container {
+    max-width: 1000px;
+    margin: 80px auto;
+    padding: 0 25px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: #172554;
+}
+
+.section-heading p {
+    color: #64748b;
+}
+
+/* PREDICTION CARD */
+.prediction-card {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(15,23,42,0.07);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.btn-predict {
+    width: 100%;
+    margin-top: 30px;
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-predict:hover {
+    background: #1d4ed8;
+}
+
+/* RESULT */
+.result {
+    margin-top: 30px;
+    padding: 25px;
+    text-align: center;
+    background: #eff6ff;
+    border-radius: 12px;
+    border: 1px solid #bfdbfe;
+}
+
+.result span {
+    color: #475569;
+    font-weight: 600;
+}
+
+.result h2 {
+    color: #1d4ed8;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.result p {
+    color: #64748b;
+}
+
+.hidden {
+    display: none;
+}
+
+/* FOOTER */
+footer {
+    background: #172554;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+    .navbar {
+        padding: 20px;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-menu {
+        gap: 18px;
+    }
+
+    .hero {
+        padding: 75px 25px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+
+    .prediction-card {
+        padding: 25px 18px;
+    }
+}
+
+
+/* DASHBOARD STATISTIK */
+.dashboard-section {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 25px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 40px;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+    border: 1px solid #e2e8f0;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.09);
+}
+
+.stat-card span {
+    display: block;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.stat-card h3 {
+    color: #1d4ed8;
+    font-size: 25px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.stat-card p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DASHBOARD */
+@media (max-width: 800px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* PRICE DISTRIBUTION CHART */
+.chart-section {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 25px;
+}
+
+.chart-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+    height: 420px;
+    position: relative;
+}
+
+@media (max-width: 600px) {
+    .chart-card {
+        padding: 15px;
+        height: 350px;
+    }
+}
+
+
+/* =================================
+   BATCH PREDICTION
+================================= */
+
+.batch-card {
+    max-width: 1000px;
+    margin: 0 auto 90px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.07);
+    border: 1px solid #e2e8f0;
+}
+
+.batch-card .section-heading {
+    margin-bottom: 30px;
+}
+
+.batch-card .form-group {
+    margin-bottom: 25px;
+}
+
+.batch-card input[type="file"] {
+    background: #f8fafc;
+    border: 1px dashed #93c5fd;
+    padding: 18px;
+    cursor: pointer;
+}
+
+.batch-card small {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.batch-card .result {
+    margin-top: 25px;
+}
+
+#downloadBatch {
+    margin-top: 18px;
+    background: #2563eb;
+    color: white;
+}
+
+#downloadBatch:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 650px) {
+    .batch-card {
+        margin: 0 18px 60px;
+        padding: 25px 18px;
+    }
+}

@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeValue - Prediksi Harga Rumah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Home<span>Value.</span></div>
+        <div class="nav-menu">
+    <a href="#beranda">Beranda</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#prediksi">Prediksi</a>
+    <a href="#tentang">Tentang</a>
+</div>
+    </nav>
+
+    <header class="hero" id="beranda">
+        <div class="hero-content">
+            <span class="tagline">MACHINE LEARNING • XGBOOST</span>
+            <h1>Temukan Estimasi<br>Harga Rumah Anda.</h1>
+            <p>
+                Sistem prediksi harga rumah di Jakarta Selatan
+                berdasarkan luas bangunan, luas tanah, dan fasilitas rumah.
+            </p>
+            <a href="#prediksi" class="btn-primary">Mulai Prediksi</a>
+        </div>
+    </header>
+
+<section class="dashboard-section" id="dashboard">
+    <div class="section-heading">
+        <span class="tagline">DATA OVERVIEW</span>
+        <h2>Statistik Data Rumah</h2>
+        <p>Ringkasan dataset properti yang digunakan dalam sistem HomeValue.</p>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span>Total Data Rumah</span>
+            <h3 id="totalData">Memuat...</h3>
+            <p>Jumlah data properti</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Rata-rata Harga</span>
+            <h3 id="rataHarga">Memuat...</h3>
+            <p>Harga rata-rata properti</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Harga Terendah</span>
+            <h3 id="hargaTerendah">Memuat...</h3>
+            <p>Harga minimum properti</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Harga Tertinggi</span>
+            <h3 id="hargaTertinggi">Memuat...</h3>
+            <p>Harga maksimum properti</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Rata-rata Luas Bangunan</span>
+            <h3 id="rataLB">Memuat...</h3>
+            <p>Meter persegi (m²)</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Rata-rata Luas Tanah</span>
+            <h3 id="rataLT">Memuat...</h3>
+            <p>Meter persegi (m²)</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="chart-section">
+    <div class="section-heading">
+        <span class="tagline">PRICE ANALYTICS</span>
+        <h2>Distribusi Harga Rumah</h2>
+        <p>
+            Persebaran jumlah properti berdasarkan kelompok harga
+            dalam dataset HomeValue.
+        </p>
+    </div>
+
+    <div class="chart-card">
+        <canvas id="priceChart"></canvas>
+    </div>
+</section>
+
+    <main class="container" id="prediksi">
+        <div class="section-heading">
+            <span class="tagline">HOMEVALUE PREDICTION</span>
+            <h2>Prediksi Harga Rumah</h2>
+            <p>Masukkan informasi rumah untuk mendapatkan estimasi harga.</p>
+        </div>
+
+        <section class="prediction-card">
+            <form id="predictionForm">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="LB">Luas Bangunan (m²)</label>
+                        <input type="number" id="LB" min="1" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="LT">Luas Tanah (m²)</label>
+                        <input type="number" id="LT" min="1" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="KT">Jumlah Kamar Tidur</label>
+                        <input type="number" id="KT" min="0" step="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="KM">Jumlah Kamar Mandi</label>
+                        <input type="number" id="KM" min="0" step="1" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="GRS">Jumlah Garasi</label>
+                        <input type="number" id="GRS" min="0" step="1" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-predict">
+                    Prediksi Harga Rumah
+                </button>
+
+            </form>
+
+            <div id="result" class="result hidden">
+                <span>Estimasi Harga Rumah</span>
+                <h2 id="priceResult">Rp 0</h2>
+                <p id="resultMessage"></p>
+            </div>
+
+        </section>
+
+        <!-- BATCH PREDICTION -->
+        <section class="batch-card">
+            <div class="section-heading">
+                <span class="tagline">BATCH PREDICTION</span>
+                <h2>Prediksi Banyak Rumah</h2>
+                <p>
+                    Unggah file CSV untuk memprediksi harga beberapa
+                    rumah sekaligus.
+                </p>
+            </div>
+
+            <form id="batchForm">
+                <div class="form-group">
+                    <label for="csvFile">Pilih File CSV</label>
+                    <input
+                        type="file"
+                        id="csvFile"
+                        accept=".csv"
+                        required
+                    >
+                    <small>
+                        Format kolom wajib: LB, LT, KT, KM, dan GRS.
+                    </small>
+                </div>
+
+                <button type="submit" class="btn-predict">
+                    Proses Prediksi CSV
+                </button>
+            </form>
+
+            <div id="batchResult" class="result hidden">
+                <span id="batchMessage"></span>
+                <p id="batchDetail"></p>
+                <a
+                    id="downloadBatch"
+                    class="btn-primary hidden"
+                    href="#"
+                    download="hasil_prediksi_homevalue.csv"
+                >
+                    Unduh Hasil Prediksi
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="tentang">
+        <p>© 2026 HomeValue | Sistem Prediksi Harga Rumah Berbasis Machine Learning</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
